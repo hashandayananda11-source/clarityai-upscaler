@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClarityAI - Video Upscaler</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d16;color:#f8fafc;font-family:Arial,sans-serif;padding:25px}
+main{max-width:650px;margin:65px auto;text-align:center}
+h1{font-size:45px}h1 span{color:#62e6d1}
+p{color:#94a3b8;line-height:1.6}
+.panel{background:#141f31;padding:25px;border:1px solid #304158;border-radius:18px;margin-top:30px}
+.drop{display:block;border:2px dashed #496078;padding:40px 15px;border-radius:12px;cursor:pointer}
+input{display:none}
+button{background:#62e6d1;color:#08151b;border:0;padding:15px;border-radius:10px;width:100%;margin-top:20px;font-weight:bold}
+#result{margin-top:20px;color:#62e6d1}
+small{color:#94a3b8}
+</style>
+</head>
+<body>
+<main>
+<h1>Clarity<span>AI</span></h1>
+<p>Professional AI Video Upscaler</p>
+<p>Enhance your videos to Full HD 1080p.</p>
+<div class="panel">
+<label class="drop">
+<input type="file" id="video" accept="video/*">
+<strong>↑ Select Your Video</strong>
+<p id="filename">MP4, MOV, WEBM</p>
+</label>
+<button onclick="upscale()">Enhance Video to 1080p</button>
+<div id="result">Ready to enhance your video.</div>
+</div>
+</main>
+<script>
+function upscale(){
+const f=document.getElementById('video').files[0];
+if(!f){alert('Please select a video first!');return;}
+document.getElementById('result').innerText=
+'Video selected! AI processing server needs to be connected.';
+}
+document.getElementById('video').onchange=function(){
+document.getElementById('filename').innerText=this.files[0].name;
+};
+</script>
+</body>
+</html>
